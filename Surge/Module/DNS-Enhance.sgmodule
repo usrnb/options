@@ -1,15 +1,35 @@
-#!name = DNS混合高可用 (DoQ + DoH)
-#!desc = 使用阿里DoQ极速解析，并由阿里/腾讯DoH提供TCP兜底防断网
-#!category=Support
+#!name = DNS 大陆双服务商 DoH
+#!desc = 阿里与腾讯 DoH 使用 IP 直连 443，免明文引导。加密查询强制直连，保证国内 CDN 准确，并拦掉常见硬编码 DNS。
+#!category = Support
 
 [General]
-# 保留 system 供局域网和特殊回退使用
-dns-server = system, 223.5.5.5, 119.29.29.29
-# 主用阿里 DoQ (IP直连免引导)，备用阿里 DoH 与腾讯 DoH (TCP 443 保证穿透率)
-encrypted-dns-server = quic://223.5.5.5, https://223.6.6.6/dns-query, https://1.12.12.12/dns-query
+# 明文 DNS 只做加密 DNS 连通性探测。上游已是 IP，不再承担域名引导。
+# 不加入 system：大陆运营商 DNS 常见污染和广告注入。
+dns-server = 223.5.5.5, 119.29.29.29
+
+# 并发查询，先返回的有效结果胜出，没有主备顺序。
+# 223.5.5.5、223.6.6.6 为阿里，1.12.12.12 为腾讯。三者证书均包含对应 IP。
+# 不用域名，避免 UDP/53 被封时引导失败；不用 DoQ，阿里公共 DNS 不提供该服务，且 UDP/853 易被丢弃。
+encrypted-dns-server = https://223.5.5.5/dns-query, https://223.6.6.6/dns-query, https://1.12.12.12/dns-query
+
+# 加密 DNS 必须直连。走代理会让线路变成境外，国内网站拿到错误 CDN，也可能和代理解析形成环路。
+encrypted-dns-follow-outbound-mode = false
+encrypted-dns-skip-cert-verification = false
+
+# 追加，不覆盖主配置已有项。增强模式或 VIF 下，这些硬编码 DNS 改由 Surge 应答。
+# 不劫持 223.5.5.5 和 119.29.29.29，以免碰到上面的探测地址。
+hijack-dns = %APPEND% 8.8.8.8, 8.8.4.4, 1.1.1.1, 1.0.0.1, 9.9.9.9, 149.112.112.112, 208.67.222.222, 208.67.220.220, 114.114.114.114, 114.114.115.115
+
+# 局域网返回真实 IP。追加，不冲掉游戏机等已有名单。
+always-real-ip = %APPEND% localhost, *.localhost, *.lan, *.local, *.home.arpa
+
+# 这些名字不进代理，否则局域网解析没有意义。
+skip-proxy = %APPEND% localhost, *.localhost, *.lan, *.local, *.home.arpa
 
 [Host]
-# 让局域网本地域名直接走路由器系统 DNS，不发往阿里云
+# *.local 默认已走系统解析，写出来是为了和另外几个局域网后缀放在一起。
+localhost = server:system
+*.localhost = server:system
 *.lan = server:system
 *.local = server:system
 *.home.arpa = server:system
