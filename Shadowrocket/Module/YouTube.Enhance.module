@@ -1,15 +1,34 @@
-#!name=YouTube (Music) Enhance
-#!desc=适用于 YouTube & YouTube Music
-#!arguments-desc=- 屏蔽参数：[true, false] \n- 翻译参数：[语言代码, off] \n\n1. 语言代码遵循 Google Translate Languages Codes, 当填入 off 时关闭翻译\n2. 开启调试模式用于输出更多日志
-#!arguments=屏蔽上传按钮:true,屏蔽选段按钮:true,屏蔽Shorts按钮:false,字幕翻译语言:off,启用调试模式:false
-#!author = Maasea via Script Hub
+#!name=YouTube Enhance
+#!desc=YouTube 去广告与后台播放唯一入口：处理播放与 Shorts 插播广告，零解码清理首页、搜索及详情页赞助卡，支持可选底栏精简与网页端翻译字幕轨。
+#!author=usrnb
+#!arguments-desc=- 字幕翻译语言：BCP-47 语言码（如 zh-Hans），off 关闭；仅对网页端 JSON player 响应追加 &tlang= 翻译字幕轨，iOS App 的 protobuf 响应不受影响\n- 隐藏上传按钮：[true, false]，默认 false；开启后隐藏底部导航栏「+」上传入口(FEuploads)\n- 隐藏Shorts入口：[true, false]，默认 false；开启后隐藏底部导航栏 Shorts 入口(FEshorts)\n- 隐藏选段入口：[true, false]，默认 false；开启后隐藏 YouTube Music 选段入口(FEmusic_immersive)\n- 调试参数：[true, false]\n\n入口：处理 youtubei.googleapis.com / www|m|music.youtube.com 的 player、get_watch、next、browse、search、guide、reel/reel_watch_sequence、account/get_setting、account/get_setting_values。信息流按原始字节扫描整卡清理；保留 googlevideo 初始化广告和 YouTube 广告统计拦截。
+#!system=ios
+#!requirement=CORE_VERSION>=20 && SYSTEM = 'iOS'
+#!arguments=字幕翻译语言:off,隐藏上传按钮:false,隐藏Shorts入口:false,隐藏选段入口:false,启用调试模式:false
+
+[Map Local]
+^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.*(?:[?&])oad(?:=|&|$) data-type=text data=""
+
+^https?:\/\/www\.youtube\.com\/pagead\/ data-type=text data=""
+
+^https?:\/\/www\.youtube\.com\/api\/stats\/ads data-type=text data=""
+
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?.*(?:adcontext|adformat|is_ad=1) data-type=text data=""
+
+^https?:\/\/s\.youtube\.com\/api\/stats\/playback\?.*(?:adcontext|adformat|is_ad=1) data-type=text data=""
+
+^https?:\/\/s\.youtube\.com\/api\/stats\/watchtime\?.*(?:adcontext|adformat|is_ad=1) data-type=text data=""
+
+^https?:\/\/www\.youtube\.com\/pcs\/activeview data-type=text data=""
+
+^https?:\/\/www\.youtube\.com\/ptracking\?.*pltype=ad data-type=text data=""
+
+^https?:\/\/s\.youtube\.com\/api\/stats\/atr\?.*is_ad=1 data-type=text data=""
+
+^https?:\/\/(?:www\.youtube\.com|youtubei\.googleapis\.com)\/youtubei\/v1\/player\/ad_break data-type=text data=""
 
 [Script]
-youtube.response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, requires-body=true, binary-body-mode=true, max-size=-1, argument="{"captionLang":"{{{字幕翻译语言}}}","blockUpload":{{{屏蔽上传按钮}}},"blockImmersive":{{{屏蔽选段按钮}}},"blockShorts":{{{屏蔽Shorts按钮}}},"debug":{{{启用调试模式}}}}"
-
-youtube.request.init = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, requires-body=true, binary-body-mode=true, max-size=-1, argument="{"captionLang":"{{{字幕翻译语言}}}"}"
-
-youtube.request.log_event = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, requires-body=true, binary-body-mode=true, max-size=-1
+youtube.self.response = type=http-response, pattern=^https:\/\/(youtubei\.googleapis\.com|(?:www|m|music)\.youtube\.com)\/youtubei\/v1\/(player|get_watch|next|browse|search|guide|reel\/reel_watch_sequence|account\/get_setting(?:_values)?)(\?.*)?$, script-path=https://raw.githubusercontent.com/mulanshan/surge/surge-self-v2026.11.25/rewrite/Surge/scripts/youtube/youtube-self.response.js?v=20261125-1, requires-body=true, binary-body-mode=true, max-size=8388608, argument="{\"captionLang\":\"{{{字幕翻译语言}}}\",\"blockUpload\":{{{隐藏上传按钮}}},\"blockShorts\":{{{隐藏Shorts入口}}},\"blockImmersive\":{{{隐藏选段入口}}},\"debug\":{{{启用调试模式}}}}"
 
 [MITM]
-hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com
+hostname = %APPEND% youtubei.googleapis.com, www.youtube.com, m.youtube.com, music.youtube.com, s.youtube.com, *.googlevideo.com
