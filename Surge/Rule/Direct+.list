@@ -28,6 +28,6 @@ DOMAIN,analytics.strava.com
 DOMAIN,msg.umeng.com
 DOMAIN,msg.umengcloud.com
 # > MixC
-DOMAIN,mixcapp.com
+DOMAIN-SUFFIX,mixcapp.com
 # > DysonCN
-DOMAIN,dyson.cn
+DOMAIN-SUFFIX,dyson.cn
