@@ -9,3 +9,6 @@ DOMAIN-SUFFIX,openxplay.org
 DOMAIN-SUFFIX,sgcc.com.cn
 # > 招商银行
 DOMAIN-SUFFIX,cmbimg.cn
+# > 微信
+DOMAIN-SUFFIX,qpic.cn
+DOMAIN-SUFFIX,weixin.qq.com.cn
