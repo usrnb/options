@@ -12,3 +12,7 @@ DOMAIN-SUFFIX,cmbimg.cn
 # > 微信
 DOMAIN-SUFFIX,qpic.cn
 DOMAIN-SUFFIX,weixin.qq.com.cn
+DOMAIN-SUFFIX,wxqcloud.qq.com.cn
+# > 盛京医院
+DOMAIN-SUFFIX,sj-hospital.cn
+DOMAIN-SUFFIX,sj-hospital.org
