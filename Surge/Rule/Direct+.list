@@ -24,3 +24,5 @@ DOMAIN-SUFFIX,jspcdn.cn
 DOMAIN-SUFFIX,feishu.cn
 # > 中国NTP授时
 DOMAIN-SUFFIX,ntp.org.cn
+# > 辽宁医保
+DOMAIN-SUFFIX,lnybj.com.cn
