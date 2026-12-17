@@ -26,3 +26,7 @@ DOMAIN-SUFFIX,feishu.cn
 DOMAIN-SUFFIX,ntp.org.cn
 # > 辽宁医保
 DOMAIN-SUFFIX,lnybj.com.cn
+# > 小裂变
+DOMAIN-SUFFIX,xiaoliebian.com
+# > 京东养车
+DOMAIN-SUFFIX,jingdongyangche.wxstratos.com
