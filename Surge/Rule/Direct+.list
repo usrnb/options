@@ -18,3 +18,9 @@ DOMAIN-SUFFIX,sj-hospital.cn
 DOMAIN-SUFFIX,sj-hospital.org
 # > 大象就医
 DOMAIN-SUFFIX,daxiang91.com
+# > 又拍云
+DOMAIN-SUFFIX,jspcdn.cn
+# > 飞书
+DOMAIN-SUFFIX,feishu.cn
+# > 中国NTP授时
+DOMAIN-SUFFIX,ntp.org.cn
