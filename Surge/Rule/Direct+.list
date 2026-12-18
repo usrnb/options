@@ -36,3 +36,5 @@ DOMAIN-SUFFIX,joycity.mobi
 DOMAIN-SUFFIX,chinaunicomvideo.cn
 DOMAIN-SUFFIX,wo186.tv
 DOMAIN,dir.wo186.tv
+# > 国家医保局
+DOMAIN-SUFFIX,nhsa.gov.cn
