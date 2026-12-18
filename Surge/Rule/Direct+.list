@@ -38,3 +38,5 @@ DOMAIN-SUFFIX,wo186.tv
 DOMAIN,dir.wo186.tv
 # > 国家医保局
 DOMAIN-SUFFIX,nhsa.gov.cn
+# > 肯德基
+DOMAIN-SUFFIX,kfc.com.cn
