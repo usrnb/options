@@ -41,3 +41,5 @@ DOMAIN,dir.wo186.tv
 DOMAIN-SUFFIX,nhsa.gov.cn
 # > 肯德基
 DOMAIN-SUFFIX,kfc.com.cn
+# > WorkBuddy
+DOMAIN-SUFFIX,workbuddy.cn
