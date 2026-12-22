@@ -45,3 +45,5 @@ DOMAIN-SUFFIX,kfc.com.cn
 DOMAIN-SUFFIX,workbuddy.cn
 # > 山姆会员商店
 DOMAIN-SUFFIX,walmartmobile.cn
+# > 小米
+DOMAIN-SUFFIX,mifile.cn
