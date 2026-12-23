@@ -51,3 +51,5 @@ DOMAIN-SUFFIX,mifile.cn
 # > 中国平安
 DOMAIN-SUFFIX,pingan.com.cn
 DOMAIN-SUFFIX,jk.cn
+# > 彩云天气
+DOMAIN-SUFFIX,cyapi.cn
