@@ -54,3 +54,7 @@ DOMAIN-SUFFIX,pingan.com.cn
 DOMAIN-SUFFIX,jk.cn
 # > 彩云天气
 DOMAIN-SUFFIX,cyapi.cn
+
+# > 觅睿智能摄像头
+DOMAIN-SUFFIX,meari.com.cn
+DOMAIN-SUFFIX,mearicloud.cn
