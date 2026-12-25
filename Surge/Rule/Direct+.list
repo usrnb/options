@@ -58,3 +58,6 @@ DOMAIN-SUFFIX,cyapi.cn
 # > 觅睿智能摄像头
 DOMAIN-SUFFIX,meari.com.cn
 DOMAIN-SUFFIX,mearicloud.cn
+
+# > Chatterfly
+DOMAIN-SUFFIX,chatterfly.com
